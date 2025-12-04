@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoHub | Backend</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@tailwindcss/forms"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- 🌐 Navbar -->
+  <nav class="bg-gradient-to-r from-green-600 to-emerald-500 shadow-lg">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-white text-2xl font-bold tracking-wide">📸 PhotoHub Dashboard</h1>
+      <div class="space-x-4">
+        <a href="index.html" class="text-white hover:underline">Home</a>
+        <a href="upload.html" class="text-white hover:underline">Upload</a>
+        <button class="bg-white text-green-600 px-3 py-1 rounded-lg hover:bg-green-100 transition">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🧠 Backend Info Section -->
+  <section class="max-w-6xl mx-auto mt-10 bg-white rounded-2xl p-8 shadow-md">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">📊 Server Activity</h2>
+    <p class="text-gray-600 mb-6">
+      Below are your recently uploaded photos. Each image is stored securely on the server
+      with its metadata displayed for admin review.
+    </p>
+
+    <!-- 🖼️ Gallery Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <!-- Example image cards -->
+      <div class="bg-gray-100 rounded-2xl overflow-hidden shadow hover:shadow-lg transition transform hover:scale-105">
+        <img src="https://picsum.photos/400?random=1" alt="Uploaded Image" class="h-48 w-full object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-800">beach_sunset.jpg</h3>
+          <p class="text-sm text-gray-500">Size: 1.8MB • Uploaded: Oct 29, 2025</p>
+        </div>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl overflow-hidden shadow hover:shadow-lg transition transform hover:scale-105">
+        <img src="https://picsum.photos/400?random=2" alt="Uploaded Image" class="h-48 w-full object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-800">city_view.png</h3>
+          <p class="text-sm text-gray-500">Size: 1.2MB • Uploaded: Oct 27, 2025</p>
+        </div>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl overflow-hidden shadow hover:shadow-lg transition transform hover:scale-105">
+        <img src="https://picsum.photos/400?random=3" alt="Uploaded Image" class="h-48 w-full object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-800">forest_trail.jpg</h3>
+          <p class="text-sm text-gray-500">Size: 2.0MB • Uploaded: Oct 25, 2025</p>
+        </div>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl overflow-hidden shadow hover:shadow-lg transition transform hover:scale-105">
+        <img src="https://picsum.photos/400?random=4" alt="Uploaded Image" class="h-48 w-full object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-800">mountain_lake.jpg</h3>
+          <p class="text-sm text-gray-500">Size: 1.6MB • Uploaded: Oct 23, 2025</p>
+        </div>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl overflow-hidden shadow hover:shadow-lg transition transform hover:scale-105">
+        <img src="https://picsum.photos/400?random=5" alt="Uploaded Image" class="h-48 w-full object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-800">pet_dog.jpg</h3>
+          <p class="text-sm text-gray-500">Size: 900KB • Uploaded: Oct 21, 2025</p>
+        </div>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl overflow-hidden shadow hover:shadow-lg transition transform hover:scale-105">
+        <img src="https://picsum.photos/400?random=6" alt="Uploaded Image" class="h-48 w-full object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-800">family_pic.png</h3>
+          <p class="text-sm text-gray-500">Size: 2.2MB • Uploaded: Oct 20, 2025</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧾 Footer -->
+  <footer class="mt-16 text-center text-gray-500 text-sm py-6">
+    © 2025 PhotoHub | Created by Nandhitha ECE-B|• Designed with 💚 Tailwind CSS
+  </footer>
+</body>
+</html>
+
+

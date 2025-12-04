@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoHub | Upload</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col items-center">
+  <header class="w-full bg-blue-600 text-white py-4 text-center shadow-md">
+    <h1 class="text-2xl font-bold">Upload Your Photos</h1>
+  </header>
+
+  <main class="mt-10 w-full max-w-2xl bg-white p-6 rounded-2xl shadow-md">
+    <form id="uploadForm" class="flex flex-col items-center space-y-6">
+      <input type="file" id="imageInput" accept="image/*" class="block text-sm text-gray-600" />
+      <p id="errorMsg" class="text-red-500 text-sm hidden"></p>
+
+      <div id="previewContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-4 w-full mt-4">
+        <!-- Preview images will appear here -->
+      </div>
+
+      <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+        Submit
+      </button>
+    </form>
+  </main>
+
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const previewContainer = document.getElementById("previewContainer");
+    const errorMsg = document.getElementById("errorMsg");
+
+    imageInput.addEventListener("change", () => {
+      previewContainer.innerHTML = "";
+      errorMsg.classList.add("hidden");
+
+      const files = imageInput.files;
+      if (!files.length) return;
+
+      for (let file of files) {
+        // ✅ Validation: check image type
+        if (!file.type.startsWith("image/")) {
+          errorMsg.textContent = "Only image files are allowed!";
+          errorMsg.classList.remove("hidden");
+          return;
+        }
+
+        // ✅ Validation: check file size (2MB limit)
+        if (file.size > 2 * 1024 * 1024) {
+          errorMsg.textContent = "File size must be under 2MB!";
+          errorMsg.classList.remove("hidden");
+          return;
+        }
+
+        // ✅ Preview using FileReader
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          img.className = "rounded-xl border border-gray-300 w-full h-40 object-cover shadow-sm";
+          previewContainer.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Dummy form submission (redirect to backend.html)
+    document.getElementById("uploadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Images uploaded successfully!");
+      window.location.href = "backend.html";
+    });
+  </script>
+</body>
+</html>
